@@ -5,7 +5,7 @@ class Solution {
         
         int l = 0;
         int r = 0;
-        int max = -1;
+        int max = 0;
         int curr = 0;
 
 
@@ -13,21 +13,17 @@ class Solution {
 
             char c = s.charAt(r);
 
-            if(!mp.containsKey(c)) {
-                mp.put(c, r);
-                max = Math.max(max, r - l + 1);
-                r++;
+            if(mp.containsKey(c)) {
+                l = Math.max(l, mp.get(c) + 1);
             }
 
-            else {
-                l = Math.max(l, mp.get(c) + 1);
-                mp.put(c, r);
-                max = Math.max(max, r - l + 1);
-                r++;
-            }
+            mp.put(c, r);
+            max = Math.max(max, r - l + 1);
+            r++;
+
         }
 
-        return max >= 0 ? max : 0;
+        return max;
         
     }
 }
