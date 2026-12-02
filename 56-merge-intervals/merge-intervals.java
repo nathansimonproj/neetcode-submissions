@@ -1,12 +1,12 @@
 class Solution {
     public int[][] merge(int[][] intervals) {
         
-        Arrays.sort(intervals, Comparator.comparingInt(a -> a[0]));
+        Arrays.sort(intervals, Comparator.comparingInt(a -> a[0])); //nlogn
 
-        int currStart = -1, currEnd = -1;
-        List<int[]> merged = new ArrayList<>();
+        int currStart = -1, currEnd = -1; //1
+        List<int[]> merged = new ArrayList<>(); //n
 
-        for(int[] curr : intervals) {
+        for(int[] curr : intervals) { //n
 
             //first
             if(merged.size() == 0) {
@@ -19,10 +19,8 @@ class Solution {
             //overlaps
             else if(curr[0] <= currEnd) {
 
-                if(curr[1] > currEnd) {
-                    currEnd = curr[1];
-                    merged.get(merged.size() - 1)[1] = currEnd;
-                }
+                currEnd = Math.max(currEnd, curr[1]);
+                merged.get(merged.size() - 1)[1] = currEnd;
                 
             }
 
