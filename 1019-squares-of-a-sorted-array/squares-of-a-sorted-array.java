@@ -10,12 +10,12 @@ class Solution {
         while(l <= r) {
             
             if(Math.abs(nums[l]) >= Math.abs(nums[r])) {
-                res[i] = (int) Math.pow(Math.abs(nums[l]), 2);
+                res[i] = nums[l] * nums[l];
                 l++;
             }
 
             else {
-                res[i] = (int) Math.pow(Math.abs(nums[r]), 2);
+                res[i] = nums[r] * nums[r];
                 r--;
             }
 
