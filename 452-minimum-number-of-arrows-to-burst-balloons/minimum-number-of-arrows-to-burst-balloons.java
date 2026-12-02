@@ -28,6 +28,8 @@ class Solution {
     }
 }
 
+//tc: o(nlogn) sc: o(n)
+
 /*
 
     sort input by start time
