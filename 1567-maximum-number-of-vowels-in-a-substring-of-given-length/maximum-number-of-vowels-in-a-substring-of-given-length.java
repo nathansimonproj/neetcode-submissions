@@ -5,21 +5,24 @@ class Solution {
         int max = 0;
         int curr = 0;
 
-        int l = 0, r = 0;
-        for(int i = 0; i < k; i++) {
-            if(isVowel(s.charAt(i))) {
+        int l = 0;
+
+        String vowels = "aeiou";
+
+        for(int r = 0; r < k; r++) {
+            if(vowels.indexOf(s.charAt(r)) != -1) {
                 curr++;
             }
         }
 
         max = Math.max(max, curr);
 
-        for(int i = k; i < s.length(); i++) {
+        for(int r = k; r < s.length(); r++) {
 
-            if(isVowel(s.charAt(l))) {
+            if(vowels.indexOf(s.charAt(l)) != -1) {
                 curr--;
             }
-            if(isVowel(s.charAt(i))) {
+            if(vowels.indexOf(s.charAt(r)) != -1) {
                 curr++;
             }
             l++;
@@ -29,9 +32,6 @@ class Solution {
         return max;
     }
 
-    private boolean isVowel(char c) {
-        return "aeiou".indexOf(c) != -1;
-    }
 }
 
 /*
