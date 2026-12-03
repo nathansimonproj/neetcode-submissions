@@ -16,6 +16,9 @@ class Solution {
         }
 
         max = Math.max(max, curr);
+        if(max == k) {
+            return k;
+        }
 
         for(int r = k; r < s.length(); r++) {
 
@@ -27,6 +30,9 @@ class Solution {
             }
             l++;
             max = Math.max(max, curr);
+            if(max == k) {
+                return k;
+            }
         }
 
         return max;
