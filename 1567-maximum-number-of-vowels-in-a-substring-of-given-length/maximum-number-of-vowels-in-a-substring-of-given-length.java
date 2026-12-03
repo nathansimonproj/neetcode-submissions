@@ -7,10 +7,10 @@ class Solution {
 
         int l = 0;
 
-        String vowels = "aeiou";
+        Set<Character> vowels = new HashSet<>( Set.of('a', 'e', 'i', 'o', 'u') );
 
         for(int r = 0; r < k; r++) {
-            if(vowels.indexOf(s.charAt(r)) != -1) {
+            if(vowels.contains(s.charAt(r))) {
                 curr++;
             }
         }
@@ -19,10 +19,10 @@ class Solution {
 
         for(int r = k; r < s.length(); r++) {
 
-            if(vowels.indexOf(s.charAt(l)) != -1) {
+            if(vowels.contains(s.charAt(l))) {
                 curr--;
             }
-            if(vowels.indexOf(s.charAt(r)) != -1) {
+            if(vowels.contains(s.charAt(r))) {
                 curr++;
             }
             l++;
