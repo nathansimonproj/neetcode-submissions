@@ -3,9 +3,6 @@ class Solution {
         
 
         List<List<Integer>> answer = new ArrayList<>();
-        answer.add(new ArrayList<>());
-        answer.add(new ArrayList<>());
-
 
         Set<Integer> s1 = new HashSet<>();
         for(int i : nums1) {
@@ -17,17 +14,23 @@ class Solution {
             s2.add(i);
         }
 
+        List<Integer> l1 = new ArrayList<>();
+        List<Integer> l2 = new ArrayList<>();
+
         for(int i : s1) {
             if(!s2.contains(i)) {
-                answer.get(0).add(i);
+                l1.add(i);
             }
         }
         
         for(int i : s2) {
             if(!s1.contains(i)) {
-                answer.get(1).add(i);
+                l2.add(i);
             }
         }
+
+        answer.add(l1);
+        answer.add(l2);
 
         return answer;
 
