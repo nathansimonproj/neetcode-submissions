@@ -16,11 +16,15 @@
 class Solution {
     public List<List<Integer>> levelOrder(TreeNode root) {
         
+
+        
+        //tree bfs
+        Queue<TreeNode> q = new ArrayDeque<>();
         List<List<Integer>> res = new ArrayList<>();
+
         if(root == null) {
             return res;
         }
-        Queue<TreeNode> q = new LinkedList<>();
         q.offer(root);
 
         while(!q.isEmpty()) {
@@ -28,28 +32,22 @@ class Solution {
             int size = q.size();
             List<Integer> level = new ArrayList<>();
             for(int i = 0; i < size; i++) {
-
+                
                 TreeNode curr = q.poll();
                 level.add(curr.val);
 
                 if(curr.left != null) {
                     q.offer(curr.left);
                 }
+
                 if(curr.right != null) {
                     q.offer(curr.right);
                 }
-                
             }
 
             res.add(level);
         }
 
-        return res;
+        return res; 
     }
-
-    /*
-
-        bfs --> add to a queue
-
-    */
 }
