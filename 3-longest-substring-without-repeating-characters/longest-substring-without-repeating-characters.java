@@ -1,44 +1,41 @@
 class Solution {
     public int lengthOfLongestSubstring(String s) {
-        
-        Map<Character, Integer> mp = new HashMap<>();
-        
-        int l = 0;
-        int r = 0;
-        int max = 0;
-        int curr = 0;
 
+        if(s.isEmpty()) {
+            return 0;
+        }
+        
+        HashMap<Character, Integer> seen = new HashMap();
+
+        int max = Integer.MIN_VALUE; 
+
+        int l = 0, r = 0;
 
         while(r < s.length()) {
 
-            char c = s.charAt(r);
+            char rChar = s.charAt(r);
+            seen.put(rChar, seen.getOrDefault(rChar, 0) + 1);
 
-            if(mp.containsKey(c)) {
-                l = Math.max(l, mp.get(c) + 1);
+            while(seen.get(rChar) > 1) {
+                //shrink left pointer
+                char lChar = s.charAt(l);
+                seen.put(lChar, seen.get(lChar) - 1);
+                l++;
             }
-
-            mp.put(c, r);
-            max = Math.max(max, r - l + 1);
+            
+            //we have a valid window
+            max = Math.max(r - l + 1, max);
             r++;
-
         }
 
         return max;
-        
     }
+
+    /*
+
+        add r character
+
+        while duplicates, shrink l character until no duplicates
+
+    */
 }
-
-/*
-
-    iterate char by char
-
-    2 cases
-        unseen
-            add to hashmap
-                char --> idx
-        seen
-            that streak ends
-                new streak from map lookup + 1
-                add new one 
-
-*/
