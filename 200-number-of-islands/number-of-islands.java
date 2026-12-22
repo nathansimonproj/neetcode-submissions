@@ -1,40 +1,42 @@
 class Solution {
 
-    int[][] dirs = { {1, 0}, {-1, 0}, {0, 1}, {0, -1} };
+    private int[][] dirs = { { 1, 0 }, { -1, 0 }, { 0, 1 }, { 0, -1 } };
 
     public int numIslands(char[][] grid) {
-        
-        int num = 0;
 
-        for(int r = 0; r < grid.length; r++) {
-            for(int c = 0; c < grid[0].length; c++) {
+        int islands = 0;
+        for (int r = 0; r < grid.length; r++) {
+            for (int c = 0; c < grid[0].length; c++) {
 
-                if(grid[r][c] == '1') {
-                    num++;
-                    dfs(r, c, grid);
+                if (grid[r][c] == '1') {
+                    islands++;
+                    dfs(grid, r, c);
                 }
-
             }
         }
 
-        return num;
+        return islands;
     }
 
-    private void dfs(int r, int c, char[][] grid) {
-
-        if(r < 0 || r >= grid.length || c < 0 || c >= grid[0].length || grid[r][c] == '0') {
-            return;
-        }
+    private void dfs(char[][] grid, int r, int c) {
 
         grid[r][c] = '0';
-
+        
         for(int[] dir : dirs) {
 
             int nr = r + dir[0], nc = c + dir[1];
-            dfs(nr, nc, grid);
 
+            if(nr < 0 || nr >= grid.length || nc < 0 || nc >= grid[0].length || grid[nr][nc] != '1') {
+                continue;
+            }
+
+            dfs(grid, nr, nc);
         }
-
     }
-
 }
+
+/*
+
+    dfs, when you see an island, increment, dfs on its neighbors to set the rest to non island to avoid infinite recursion
+
+*/
